@@ -122,18 +122,18 @@ Check `git status`: `venv/` and `food_ordering.db` should not be staged because 
 ### 4. Connect the local project to GitHub
 
 Copy the HTTPS repository URL from the GitHub page. It will look like:
-`https://github.com/YOUR-USERNAME/food-ordering-monolith.git`
+`https://github.com/YOUR-USERNAME/DevOps-Assignments.git`
 
 Run (replace the URL with your own):
 ```bash
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/food-ordering-monolith.git
+git remote add origin https://github.com/YOUR-USERNAME/DevOps-Assignments.git
 git push -u origin main
 ```
 
 If Git says `remote origin already exists`, use:
 ```bash
-git remote set-url origin https://github.com/YOUR-USERNAME/food-ordering-monolith.git
+git remote set-url origin https://github.com/YOUR-USERNAME/DevOps-Assignments.git
 git push -u origin main
 ```
 
@@ -158,8 +158,8 @@ To verify the repository independently:
 2. Select **Code → HTTPS → Copy URL**.
 3. In a different folder, run:
 ```bash
-git clone https://github.com/YOUR-USERNAME/food-ordering-monolith.git
-cd food-ordering-monolith
+git clone https://github.com/YOUR-USERNAME/DevOps-Assignments.git
+cd "DevOps-Assignments/Monolithic Architecture Activity"
 python -m venv venv
 ```
 4. Activate the environment using the instructions in Part A.
