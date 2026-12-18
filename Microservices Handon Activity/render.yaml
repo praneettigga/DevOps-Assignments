@@ -1,0 +1,146 @@
+# Render Blueprint: eight backend microservices + API Gateway (one Web Service each).
+# Gateway backend URLs are set in the dashboard after the backends are Live.
+services:
+  - type: web
+    name: user-service
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: "Microservices Handon Activity"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn user_service.app:app
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "Microservices Handon Activity/user_service/**"
+        - "Microservices Handon Activity/service_factory.py"
+        - "Microservices Handon Activity/requirements.txt"
+  - type: web
+    name: restaurant-service
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: "Microservices Handon Activity"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn restaurant_service.app:app
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "Microservices Handon Activity/restaurant_service/**"
+        - "Microservices Handon Activity/service_factory.py"
+        - "Microservices Handon Activity/requirements.txt"
+  - type: web
+    name: menu-service
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: "Microservices Handon Activity"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn menu_service.app:app
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "Microservices Handon Activity/menu_service/**"
+        - "Microservices Handon Activity/service_factory.py"
+        - "Microservices Handon Activity/requirements.txt"
+  - type: web
+    name: cart-service
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: "Microservices Handon Activity"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn cart_service.app:app
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "Microservices Handon Activity/cart_service/**"
+        - "Microservices Handon Activity/service_factory.py"
+        - "Microservices Handon Activity/requirements.txt"
+  - type: web
+    name: order-service
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: "Microservices Handon Activity"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn order_service.app:app
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "Microservices Handon Activity/order_service/**"
+        - "Microservices Handon Activity/service_factory.py"
+        - "Microservices Handon Activity/requirements.txt"
+  - type: web
+    name: payment-service
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: "Microservices Handon Activity"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn payment_service.app:app
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "Microservices Handon Activity/payment_service/**"
+        - "Microservices Handon Activity/service_factory.py"
+        - "Microservices Handon Activity/requirements.txt"
+  - type: web
+    name: tracking-service
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: "Microservices Handon Activity"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn tracking_service.app:app
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "Microservices Handon Activity/tracking_service/**"
+        - "Microservices Handon Activity/service_factory.py"
+        - "Microservices Handon Activity/requirements.txt"
+  - type: web
+    name: delivery-service
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: "Microservices Handon Activity"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn delivery_service.app:app
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "Microservices Handon Activity/delivery_service/**"
+        - "Microservices Handon Activity/service_factory.py"
+        - "Microservices Handon Activity/requirements.txt"
+  - type: web
+    name: food-ordering-gateway
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: "Microservices Handon Activity"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn api_gateway.app:app
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - "Microservices Handon Activity/api_gateway/**"
+        - "Microservices Handon Activity/service_factory.py"
+        - "Microservices Handon Activity/requirements.txt"
+    envVars:
+      - key: USER_SERVICE_URL
+        sync: false
+      - key: RESTAURANT_SERVICE_URL
+        sync: false
+      - key: MENU_SERVICE_URL
+        sync: false
+      - key: CART_SERVICE_URL
+        sync: false
+      - key: ORDER_SERVICE_URL
+        sync: false
+      - key: PAYMENT_SERVICE_URL
+        sync: false
+      - key: TRACKING_SERVICE_URL
+        sync: false
+      - key: DELIVERY_SERVICE_URL
+        sync: false
